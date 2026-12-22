@@ -169,4 +169,1395 @@
         html.light-mode .text-slate-200 { color: #0f172a; }
         html.light-mode .text-slate-300 { color: #334155; }
         html.light-mode .text-slate-400 { color: #475569; }
-        html.light-mode .text-slate-500 { color: #6
+        html.light-mode .text-slate-500 { color: #64748b; }
+        html.light-mode .text-amberpop { color: #d97706; }
+        html.light-mode .bg-amberpop { background-color: #d97706; }
+        html.light-mode .hover\:bg-amberpop-hover:hover { background-color: #b45309; }
+
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2.5px;
+            width: 0%;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24, #fde68a);
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
+            z-index: 60;
+            pointer-events: none;
+        }
+
+        .nav-link { position: relative; transition: color 0.25s ease; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0%;
+            height: 2px;
+            border-radius: 2px;
+            background-color: var(--accent);
+            transition: width 0.25s ease;
+        }
+        .nav-link.active { color: var(--text-primary); }
+        .nav-link.active::after { width: 100%; }
+
+        @media (pointer: fine) {
+            body.custom-cursor-active,
+            body.custom-cursor-active a,
+            body.custom-cursor-active button,
+            body.custom-cursor-active input,
+            body.custom-cursor-active textarea,
+            body.custom-cursor-active .cursor-pointer {
+                cursor: none !important;
+            }
+        }
+        #cursor-dot, #cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 9999px;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.2s ease, width 0.22s ease, height 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+        }
+        #cursor-dot { width: 6px; height: 6px; background-color: #f59e0b; }
+        #cursor-ring {
+            width: 30px;
+            height: 30px;
+            border: 1.5px solid rgba(245, 158, 11, 0.55);
+            background-color: transparent;
+        }
+        #cursor-ring.hovering {
+            width: 48px;
+            height: 48px;
+            border-color: rgba(245, 158, 11, 0.9);
+            background-color: rgba(245, 158, 11, 0.08);
+        }
+
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out, border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--spotlight), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .spotlight-card:hover::before { opacity: 1; }
+        .spotlight-card > * { position: relative; z-index: 1; }
+
+        .bg-grid-pattern {
+            background-size: 42px 42px;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        .skill-bar-fill { width: 0%; transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.05em;
+            background-color: #f59e0b;
+            margin-left: 3px;
+            vertical-align: -0.15em;
+            animation: blink 0.9s step-end infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        .modal-backdrop { opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
+        .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+        .modal-panel { transform: scale(0.96) translateY(12px); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+        .modal-backdrop.open .modal-panel { transform: scale(1) translateY(0); }
+        .cmd-item.selected { background-color: var(--accent-muted); color: var(--accent); border-color: var(--accent-border); }
+
+        #terminal-widget {
+            transform: translateY(18px) scale(0.95);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+        #terminal-widget.open { transform: translateY(0) scale(1); opacity: 1; pointer-events: auto; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-base); }
+        ::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3b455e; }
+
+        #toast {
+            transform: translateY(120%);
+            opacity: 0;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+        #toast.show { transform: translateY(0); opacity: 1; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-amberpop/25 selection:text-amberpop">
+
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div id="theme-wipe-overlay" aria-hidden="true"></div>
+    <div id="cursor-dot" aria-hidden="true"></div>
+    <div id="cursor-ring" aria-hidden="true"></div>
+
+    <!-- 1. STICKY NAVIGATION BAR -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b border-transparent">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <a href="#home" class="group flex items-center gap-2.5 text-slate-100 font-semibold tracking-tight text-base sm:text-lg magnetic">
+                <span class="w-8 h-8 rounded-lg bg-obsidian-800 border border-obsidian-700 group-hover:border-amberpop/50 flex items-center justify-center font-mono text-xs text-amberpop transition-colors">
+                    SM
+                </span>
+                <span>Saumil Mehta<span class="text-amberpop">.</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400">
+                <a href="#about" data-section="about" class="nav-link hover:text-slate-100">About</a>
+                <a href="#skills" data-section="skills" class="nav-link hover:text-slate-100">Skills</a>
+                <a href="#projects" data-section="projects" class="nav-link hover:text-slate-100">Projects</a>
+                <a href="#education" data-section="education" class="nav-link hover:text-slate-100">Education</a>
+
+                <button id="cmd-trigger" type="button" aria-label="Open Command Palette" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-obsidian-900 border border-obsidian-700 text-xs font-mono text-slate-400 hover:text-amberpop hover:border-amberpop/50 transition-all magnetic">
+                    <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                    <span>Search</span>
+                    <kbd class="px-1.5 py-0.5 text-[10px] rounded bg-obsidian-800 border border-obsidian-700 text-slate-400">⌘K</kbd>
+                </button>
+
+                <a href="#contact" class="px-4 py-2 rounded-lg bg-obsidian-800 border border-obsidian-700 text-slate-100 hover:border-amberpop hover:text-amberpop transition-all magnetic">
+                    Contact
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button id="cmd-trigger-mobile" type="button" aria-label="Search" class="md:hidden p-2 rounded-lg bg-obsidian-800/80 border border-obsidian-700 text-slate-300 hover:text-amberpop transition-colors">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </button>
+
+                <button id="theme-toggle" type="button" aria-label="Toggle Day/Night Mode" class="theme-toggle-btn rounded-lg bg-obsidian-900 border border-obsidian-700 text-slate-300 hover:text-amberpop hover:border-amberpop/50 transition-all magnetic">
+                    <i data-lucide="sun" class="theme-icon theme-icon-sun" id="theme-icon-sun"></i>
+                    <i data-lucide="moon" class="theme-icon theme-icon-moon" id="theme-icon-moon"></i>
+                </button>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg bg-obsidian-800/80 border border-obsidian-700 text-slate-300 hover:text-amberpop transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5" id="menu-icon-open"></i>
+                    <i data-lucide="x" class="w-5 h-5 hidden" id="menu-icon-close"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian-900/95 backdrop-blur-md border-b border-obsidian-800 px-5 py-4 space-y-3">
+            <a href="#about" class="mobile-link block py-2 text-sm text-slate-300 hover:text-amberpop">About</a>
+            <a href="#skills" class="mobile-link block py-2 text-sm text-slate-300 hover:text-amberpop">Skills</a>
+            <a href="#projects" class="mobile-link block py-2 text-sm text-slate-300 hover:text-amberpop">Projects</a>
+            <a href="#education" class="mobile-link block py-2 text-sm text-slate-300 hover:text-amberpop">Education</a>
+            <a href="#contact" class="mobile-link block py-2 text-sm text-amberpop font-medium">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. HERO SECTION -->
+        <section id="home" class="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden">
+            <div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[520px] h-[520px] bg-amberpop/[0.04] rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-obsidian-900/90 border border-obsidian-700 mb-7">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        <span class="font-mono text-xs tracking-wide text-slate-300">
+                            Open for mini-projects &bull; <span class="text-amberpop">4th Sem IT</span>
+                        </span>
+                    </div>
+                    <img src="profile.jpg" alt="Saumil Mehta" style="width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 3px solid #f59e0b; margin-bottom: 16px;" />
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-100 leading-[1.08] mb-5">
+                        Saumil Mehta
+                    </h1>
+
+                    <p class="font-mono text-base sm:text-xl text-slate-400 mb-6 min-h-[1.75rem]">
+                        <span class="text-amberpop">&gt;</span> <span id="typed-text" class="text-slate-200"></span><span class="typing-cursor"></span>
+                    </p>
+
+                    <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl mb-10">
+                        Debugging by night, attending 8 AM lectures by morning — turning classroom theory into shipped code. Currently building clean, responsive web applications and mastering core software engineering fundamentals.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5">
+                        <a href="#projects" class="magnetic inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amberpop text-obsidian-950 font-semibold text-sm hover:bg-amberpop-hover transition-all shadow-lg shadow-amberpop/10">
+                            <span>View Projects</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#contact" class="magnetic inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-obsidian-900 border border-obsidian-700 text-slate-200 font-medium text-sm hover:border-slate-500 hover:bg-obsidian-800 transition-all">
+                            <i data-lucide="mail" class="w-4 h-4 text-slate-400"></i>
+                            <span>Get in Touch</span>
+                        </a>
+                        <button type="button" id="copy-email-hero" class="magnetic inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-obsidian-900/70 border border-obsidian-800 text-slate-300 font-mono text-xs hover:border-amberpop/50 hover:text-amberpop transition-all">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span id="copy-email-hero-text">Copy Email</span>
+                        </button>
+                        <a href="https://github.com/saumilmehta20-droid" target="_blank" rel="noopener noreferrer" aria-label="Visit Saumil Mehta on GitHub" class="magnetic inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-obsidian-900/80 border border-obsidian-700 text-slate-200 font-medium text-xs sm:text-sm hover:border-amberpop hover:text-amberpop transition-all">
+                            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/saumil-m-12881b457" target="_blank" rel="noopener noreferrer" aria-label="Visit Saumil Mehta on LinkedIn" class="magnetic inline-flex items-center gap-2 px-4 py-3.5 rounded-xl bg-obsidian-900/80 border border-obsidian-700 text-slate-200 font-medium text-xs sm:text-sm hover:border-amberpop hover:text-amberpop transition-all">
+                            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ABOUT SECTION -->
+        <section id="about" class="py-20 sm:py-28 border-t border-obsidian-800/80">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="reveal visible mb-10">
+                    <p class="font-mono text-xs uppercase tracking-[0.2em] text-amberpop mb-3">01 / About Me</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight">
+                        Curious about how software works under the hood.
+                    </h2>
+                </div>
+
+                <div class="reveal visible grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+                    <div class="spotlight-card tilt-card md:col-span-7 p-7 rounded-2xl bg-obsidian-900 border border-obsidian-800 hover:border-amberpop/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs text-slate-500 uppercase tracking-wider">Bio &amp; Story</span>
+                                <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-amberpop-muted text-amberpop border border-amberpop-border">Diploma IT</span>
+                            </div>
+                            <div class="space-y-4 text-slate-400 leading-relaxed text-sm sm:text-base">
+                                <p>
+                                    I'm <span class="text-slate-200 font-medium">Saumil Mehta</span>, a <span class="text-slate-200 font-medium">4th Semester Diploma in Information Technology</span> student who loves building practical web apps, learning backend logic, and solving real-world problems through code.
+                                </p>
+                                <p>
+                                    From crafting clean, responsive interfaces in the browser to debugging C++ lab assignments and designing normalized SQL schemas, I focus on writing readable, purposeful code that actually ships.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-obsidian-800/80 flex flex-wrap items-center justify-between gap-3">
+                            <span class="text-slate-300 font-mono text-xs">"Ctrl+C, Ctrl+V — but always understanding why it works."</span>
+                            <span class="font-mono text-[11px] text-amberpop">Ahmedabad, IN</span>
+                        </div>
+                    </div>
+
+                    <div class="spotlight-card tilt-card md:col-span-5 p-6 rounded-2xl bg-obsidian-900 border border-obsidian-800 hover:border-amberpop/40 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-xs text-slate-500 uppercase tracking-wider">Quick Stats</span>
+                            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span id="live-clock" class="text-slate-300">--:--:--</span> IST
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3.5 flex-1">
+                            <div class="p-4 rounded-xl bg-obsidian-950/70 border border-obsidian-800 flex flex-col justify-center">
+                                <div class="text-2xl sm:text-3xl font-bold text-slate-100 leading-none mb-1">4th Sem</div>
+                                <div class="text-[11px] font-mono text-amberpop">Diploma IT</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-obsidian-950/70 border border-obsidian-800 flex flex-col justify-center">
+                                <div class="text-2xl sm:text-3xl font-bold text-slate-100 leading-none mb-1">10+</div>
+                                <div class="text-[11px] font-mono text-slate-400">Mini &amp; Academic Projects</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-obsidian-950/70 border border-obsidian-800 flex flex-col justify-center">
+                                <div class="text-2xl sm:text-3xl font-bold text-slate-100 leading-none mb-1">5+</div>
+                                <div class="text-[11px] font-mono text-slate-400">Core Languages / Tools</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-obsidian-950/70 border border-obsidian-800 flex flex-col justify-center">
+                                <div class="text-2xl sm:text-3xl font-bold text-amberpop leading-none mb-1">&infin;</div>
+                                <div class="text-[11px] font-mono text-slate-400">Cups of Chai / Coffee</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="spotlight-card tilt-card md:col-span-6 p-6 sm:p-7 rounded-2xl bg-obsidian-900 border border-obsidian-800 border-l-4 border-l-amberpop hover:border-amberpop/50 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-4">
+                                <span class="w-8 h-8 rounded-lg bg-amberpop-muted border border-amberpop-border flex items-center justify-center text-amberpop shrink-0">
+                                    <i data-lucide="quote" class="w-4 h-4"></i>
+                                </span>
+                                <span class="font-mono text-[11px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full bg-amberpop-muted text-amberpop border border-amberpop-border">
+                                    Student Engineer Manifesto
+                                </span>
+                            </div>
+                            <p class="text-slate-200 text-sm sm:text-base italic leading-relaxed">
+                                "I don't wait for the syllabus to teach me what's next. I break things in the lab, read the docs at 2 AM, and build projects that actually solve problems."
+                            </p>
+                        </div>
+                        <button type="button" id="open-terminal-bento" class="mt-5 inline-flex items-center gap-2 font-mono text-xs text-amberpop hover:text-amberpop-hover transition-colors w-fit">
+                            <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+                            <span>Run SaumilOS Terminal &rarr;</span>
+                        </button>
+                    </div>
+
+                    <div class="spotlight-card tilt-card md:col-span-6 p-6 sm:p-7 rounded-2xl bg-obsidian-900 border border-obsidian-800 hover:border-amberpop/40 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="font-mono text-xs text-slate-500 uppercase tracking-wider">Currently Learning / Focus</span>
+                                <span class="font-mono text-[11px] text-amberpop">2026 Roadmap</span>
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <div class="p-3 rounded-xl bg-obsidian-950/70 border border-obsidian-800">
+                                    <div class="text-xs font-semibold text-slate-100 mb-1">Data Structures &amp; Algorithms</div>
+                                    <div class="text-[11px] font-mono text-slate-400">Arrays, linked lists &amp; recursion</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-obsidian-950/70 border border-obsidian-800">
+                                    <div class="text-xs font-semibold text-slate-100 mb-1">Full-Stack Web Dev</div>
+                                    <div class="text-[11px] font-mono text-slate-400">Connecting UI to REST APIs</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-obsidian-950/70 border border-obsidian-800">
+                                    <div class="text-xs font-semibold text-slate-100 mb-1">Database Design / SQL</div>
+                                    <div class="text-[11px] font-mono text-slate-400">3NF schemas, joins &amp; indexing</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-obsidian-950/70 border border-obsidian-800">
+                                    <div class="text-xs font-semibold text-slate-100 mb-1">Git &amp; Open Source Workflows</div>
+                                    <div class="text-[11px] font-mono text-slate-400">Branching, PRs &amp; clean commits</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="spotlight-card tilt-card md:col-span-12 p-6 sm:p-7 rounded-2xl bg-obsidian-900 border border-obsidian-800 hover:border-amberpop/40">
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-xs text-slate-500 uppercase tracking-wider">Highlights / What I Do</span>
+                            <span class="font-mono text-[11px] text-slate-500">Hands-on focus</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <div class="p-5 rounded-xl bg-obsidian-950/70 border border-obsidian-800 hover:border-amberpop/35 transition-colors">
+                                <div class="w-9 h-9 rounded-lg bg-amberpop-muted border border-amberpop-border flex items-center justify-center text-amberpop mb-3.5">
+                                    <i data-lucide="layout" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="text-sm font-semibold text-slate-100 mb-1.5">Frontend Craft</h3>
+                                <p class="text-xs text-slate-400 leading-relaxed">Responsive layouts, clean UI, and interactive JavaScript built for speed and usability across devices.</p>
+                            </div>
+                            <div class="p-5 rounded-xl bg-obsidian-950/70 border border-obsidian-800 hover:border-amberpop/35 transition-colors">
+                                <div class="w-9 h-9 rounded-lg bg-amberpop-muted border border-amberpop-border flex items-center justify-center text-amberpop mb-3.5">
+                                    <i data-lucide="cpu" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="text-sm font-semibold text-slate-100 mb-1.5">Core Programming</h3>
+                                <p class="text-xs text-slate-400 leading-relaxed">Strong fundamentals in C, C++, Java, and Python logic with an emphasis on OOP and clean structure.</p>
+                            </div>
+                            <div class="p-5 rounded-xl bg-obsidian-950/70 border border-obsidian-800 hover:border-amberpop/35 transition-colors">
+                                <div class="w-9 h-9 rounded-lg bg-amberpop-muted border border-amberpop-border flex items-center justify-center text-amberpop mb-3.5">
+                                    <i data-lucide="wrench" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="text-sm font-semibold text-slate-100 mb-1.5">Problem Solving</h3>
+                                <p class="text-xs text-slate-400 leading-relaxed">Debugging, academic lab projects, and rapid hackathon prototyping from idea to working demo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TECHNICAL SKILLS SECTION -->
+        <section id="skills" class="py-20 sm:py-28 border-t border-obsidian-800/80 bg-obsidian-900/30">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="reveal visible flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-[0.2em] text-amberpop mb-3">02 / Technical Skills</p>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight">
+                            Tools &amp; technologies I work with.
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2" id="skill-filters">
+                        <button type="button" data-skill-filter="all" class="skill-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-amberpop text-obsidian-950">All</button>
+                        <button type="button" data-skill-filter="frontend" class="skill-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-obsidian-900 border border-obsidian-800 text-slate-400 hover:text-slate-100 hover:border-obsidian-700">Frontend</button>
+                        <button type="button" data-skill-filter="backend" class="skill-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-obsidian-900 border border-obsidian-800 text-slate-400 hover:text-slate-100 hover:border-obsidian-700">Backend &amp; DB</button>
+                        <button type="button" data-skill-filter="languages" class="skill-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-obsidian-900 border border-obsidian-800 text-slate-400 hover:text-slate-100 hover:border-obsidian-700">Languages</button>
+                        <button type="button" data-skill-filter="tools" class="skill-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-obsidian-900 border border-obsidian-800 text-slate-400 hover:text-slate-100 hover:border-obsidian-700">Tools &amp; CS</button>
+                    </div>
+                </div>
+
+                <div id="skills-grid" class="reveal visible grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+                <div class="reveal visible mt-8 p-5 rounded-2xl bg-obsidian-900 border border-obsidian-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <span class="font-mono text-xs uppercase tracking-wider text-amberpop shrink-0">Also Exploring</span>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian-950 border border-obsidian-800 text-xs font-mono text-slate-300">Figma</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian-950 border border-obsidian-800 text-xs font-mono text-slate-300">Linux CLI</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian-950 border border-obsidian-800 text-xs font-mono text-slate-300">Problem Solving</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian-950 border border-obsidian-800 text-xs font-mono text-slate-300">UI/UX Polish</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian-950 border border-obsidian-800 text-xs font-mono text-slate-300">Agile Teamwork</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian-950 border border-obsidian-800 text-xs font-mono text-slate-300">Technical Documentation</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PROJECTS SHOWCASE -->
+        <section id="projects" class="py-20 sm:py-28 border-t border-obsidian-800/80">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="reveal visible flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <p class="font-mono text-xs uppercase tracking-[0.2em] text-amberpop mb-3">03 / Selected Work</p>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight">
+                            Projects &amp; mini-projects.
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2" id="project-filters">
+                        <button data-filter="all" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-amberpop text-obsidian-950">All</button>
+                        <button data-filter="web" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-obsidian-900 border border-obsidian-800 text-slate-400 hover:text-slate-100 hover:border-obsidian-700">Web Dev</button>
+                        <button data-filter="academic" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-obsidian-900 border border-obsidian-800 text-slate-400 hover:text-slate-100 hover:border-obsidian-700">Academic / Mini-Projects</button>
+                    </div>
+                </div>
+
+                <div id="projects-grid" data-peerbridge-added="true" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- 6. EDUCATION & JOURNEY TIMELINE -->
+        <section id="education" class="py-20 sm:py-28 border-t border-obsidian-800/80 bg-obsidian-900/30">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="reveal visible mb-12">
+                    <p class="font-mono text-xs uppercase tracking-[0.2em] text-amberpop mb-3">04 / Education &amp; Journey</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight">
+                        Academic timeline.
+                    </h2>
+                </div>
+
+                <div class="reveal visible relative border-l border-obsidian-700 ml-3 sm:ml-4 space-y-10 pl-8 sm:pl-10 max-w-3xl">
+                    <div class="relative">
+                        <span class="absolute -left-[41px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-obsidian-950 border-2 border-amberpop ring-4 ring-amberpop/15"></span>
+                        <div class="p-6 rounded-2xl bg-obsidian-900 border border-obsidian-800 hover:border-amberpop/40 transition-colors">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded bg-amberpop-muted text-amberpop border border-amberpop-border">2024 – Present (4th Sem)</span>
+                                <span class="font-mono text-xs text-slate-500">Ongoing</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-100">Diploma in Information Technology</h3>
+                            <p class="text-sm text-slate-400 mt-1 mb-3">Polytechnic College</p>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Building strong fundamentals across core IT subjects including Data Structures, Database Management Systems (DBMS), Object-Oriented Programming, Computer Networks, and Web Development.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <span class="absolute -left-[41px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-obsidian-800 border-2 border-slate-500"></span>
+                        <div class="p-6 rounded-2xl bg-obsidian-900 border border-obsidian-800 hover:border-obsidian-700 transition-colors">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="font-mono text-xs px-2.5 py-1 rounded bg-obsidian-800 text-slate-300 border border-obsidian-700">2023 – 2024</span>
+                            </div>
+                            <h3 class="text-lg font-semibold text-slate-100">Secondary School Certificate (10th Grade)</h3>
+                            <p class="text-sm text-slate-400 mt-1 mb-3">High School</p>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Completed secondary education with a strong interest in Mathematics, Science, and Computer Applications, inspiring the move into Information Technology.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT SECTION -->
+        <section id="contact" class="py-20 sm:py-28 border-t border-obsidian-800/80">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="reveal visible grid lg:grid-cols-12 gap-12">
+                    <div class="lg:col-span-5">
+                        <p class="font-mono text-xs uppercase tracking-[0.2em] text-amberpop mb-3">05 / Contact</p>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-slate-100 tracking-tight mb-4">
+                            Let's build something together.
+                        </h2>
+                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed mb-8">
+                            Have a mini-project idea, hackathon team invite, or study question? Drop a note — always down to collaborate, debug, or swap memes.
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-4 p-4 rounded-xl bg-obsidian-900 border border-obsidian-800">
+                                <div class="flex items-center gap-4 min-w-0">
+                                    <div class="w-10 h-10 rounded-lg bg-amberpop-muted border border-amberpop-border flex items-center justify-center text-amberpop shrink-0">
+                                        <i data-lucide="mail" class="w-4 h-4"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="text-xs font-mono text-slate-500">Email</div>
+                                        <div class="text-sm font-medium text-slate-200 truncate">saumil.mehta@example.com</div>
+                                    </div>
+                                </div>
+                                <button type="button" id="copy-email-btn" class="px-3 py-1.5 rounded-lg bg-obsidian-800 border border-obsidian-700 text-[11px] font-mono text-slate-300 hover:border-amberpop hover:text-amberpop transition-colors shrink-0">
+                                    Copy
+                                </button>
+                            </div>
+
+                            <a href="https://github.com/saumilmehta20-droid" target="_blank" rel="noopener noreferrer" class="magnetic group flex items-center gap-4 p-4 rounded-xl bg-obsidian-900 border border-obsidian-800 hover:border-amberpop/40 transition-all">
+                                <div class="w-10 h-10 rounded-lg bg-obsidian-800 flex items-center justify-center text-slate-300 group-hover:text-amberpop transition-colors">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-mono text-slate-500">GitHub</div>
+                                    <div class="text-sm font-medium text-slate-200">github.com/saumilmehta20-droid</div>
+                                </div>
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/saumil-m-12881b457" target="_blank" rel="noopener noreferrer" class="magnetic group flex items-center gap-4 p-4 rounded-xl bg-obsidian-900 border border-obsidian-800 hover:border-amberpop/40 transition-all">
+                                <div class="w-10 h-10 rounded-lg bg-obsidian-800 flex items-center justify-center text-slate-300 group-hover:text-amberpop transition-colors">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-mono text-slate-500">LinkedIn</div>
+                                    <div class="text-sm font-medium text-slate-200">linkedin.com/in/saumil-m-12881b457</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" novalidate class="p-6 sm:p-8 rounded-2xl bg-obsidian-900 border border-obsidian-800 space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-xs font-mono text-slate-400 mb-2">YOUR NAME</label>
+                                    <input type="text" id="name" name="name" placeholder="e.g. Rohan Patel"
+                                        class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-obsidian-700 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amberpop transition-colors">
+                                    <p id="name-error" class="hidden text-xs text-rose-400 mt-1.5 font-mono">Please enter your name.</p>
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-mono text-slate-400 mb-2">EMAIL ADDRESS</label>
+                                    <input type="email" id="email" name="email" placeholder="rohan@example.com"
+                                        class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-obsidian-700 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amberpop transition-colors">
+                                    <p id="email-error" class="hidden text-xs text-rose-400 mt-1.5 font-mono">Please enter a valid email.</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block text-xs font-mono text-slate-400 mb-2">SUBJECT</label>
+                                <input type="text" id="subject" name="subject" placeholder="Project Collaboration / Question"
+                                    class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-obsidian-700 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amberpop transition-colors">
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-mono text-slate-400 mb-2">MESSAGE</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Write your message here..."
+                                    class="w-full px-4 py-3 rounded-xl bg-obsidian-950 border border-obsidian-700 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amberpop transition-colors resize-none"></textarea>
+                                <p id="message-error" class="hidden text-xs text-rose-400 mt-1.5 font-mono">Please enter a brief message (min 10 characters).</p>
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-amberpop text-obsidian-950 font-semibold text-sm hover:bg-amberpop-hover transition-all">
+                                <span>Send Message</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-obsidian-800 py-8">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono text-center sm:text-left">
+            <span>Built with HTML, CSS, JS, and an unreasonable amount of Stack Overflow &amp; curiosity. &copy; 2026 Saumil Mehta.</span>
+            <div class="flex items-center gap-5">
+                <a href="https://github.com/saumilmehta20-droid" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-amberpop transition-colors">
+                    <span>GitHub</span>
+                </a>
+                <a href="https://www.linkedin.com/in/saumil-m-12881b457" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-amberpop transition-colors">
+                    <span>LinkedIn</span>
+                </a>
+                <span>Diploma in IT &bull; 4th Semester</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="modal-panel w-full max-w-xl rounded-2xl bg-obsidian-900 border border-obsidian-700 shadow-2xl overflow-hidden">
+            <div class="p-6 sm:p-8">
+                <div class="flex items-start justify-between gap-4 mb-4">
+                    <div>
+                        <span id="modal-category" class="font-mono text-xs text-amberpop uppercase tracking-wider block mb-1.5">Category</span>
+                        <h3 id="modal-title" class="text-2xl font-bold text-slate-100">Project Title</h3>
+                    </div>
+                    <button id="modal-close" aria-label="Close Modal" class="p-2 rounded-lg bg-obsidian-800 border border-obsidian-700 text-slate-400 hover:text-slate-100 hover:border-slate-500 transition-colors">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <p id="modal-description" class="text-slate-300 text-sm leading-relaxed mb-6"></p>
+                <div class="mb-6">
+                    <h4 class="font-mono text-xs text-slate-500 uppercase tracking-wider mb-3">Key Highlights</h4>
+                    <ul id="modal-highlights" class="space-y-2 text-sm text-slate-400"></ul>
+                </div>
+                <div class="mb-7">
+                    <h4 class="font-mono text-xs text-slate-500 uppercase tracking-wider mb-3">Tech Stack</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 pt-5 border-t border-obsidian-800">
+                    <a id="modal-demo" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-amberpop text-obsidian-950 font-semibold text-xs hover:bg-amberpop-hover transition-colors">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        <span>Live Preview</span>
+                    </a>
+                    <a id="modal-code" href="https://github.com/saumilmehta20-droid" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-obsidian-800 border border-obsidian-700 text-slate-200 font-medium text-xs hover:border-slate-500 transition-colors">
+                        <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                        <span>Source Code</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl bg-obsidian-800 border border-amberpop/50 shadow-xl shadow-black/40">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-amberpop shrink-0"></i>
+        <div>
+            <div id="toast-title" class="text-sm font-semibold text-slate-100">Message sent!</div>
+            <div id="toast-desc" class="text-xs text-slate-400">Thanks for reaching out. I'll get back to you soon.</div>
+        </div>
+    </div>
+
+    <!-- Command Palette -->
+    <div id="command-palette" class="modal-backdrop fixed inset-0 z-50 flex items-start justify-center pt-[14vh] p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Command Palette">
+        <div class="modal-panel w-full max-w-lg rounded-2xl bg-obsidian-900/95 border border-obsidian-700 shadow-2xl overflow-hidden">
+            <div class="flex items-center gap-3 px-4 py-3.5 border-b border-obsidian-800">
+                <i data-lucide="search" class="w-4 h-4 text-amberpop shrink-0"></i>
+                <input id="cmd-input" type="text" placeholder="Type a command or search sections, projects..." autocomplete="off"
+                    class="w-full bg-transparent text-sm text-slate-100 placeholder-slate-500 focus:outline-none">
+                <kbd class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-obsidian-800 border border-obsidian-700 text-slate-400">ESC</kbd>
+            </div>
+            <div id="cmd-list" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+            <div class="px-4 py-2.5 border-t border-obsidian-800 flex items-center justify-between text-[11px] font-mono text-slate-500">
+                <span>Navigate: ↑ ↓ &nbsp; Select: ↵</span>
+                <span>Saumil Palette</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating SaumilOS Mini-Terminal -->
+    <button id="terminal-fab" type="button" aria-label="Toggle SaumilOS Terminal"
+        class="magnetic fixed bottom-6 right-6 z-40 w-12 h-12 rounded-2xl bg-obsidian-900 border border-obsidian-700 hover:border-amberpop text-amberpop shadow-xl shadow-black/40 flex items-center justify-center transition-all">
+        <i data-lucide="terminal" class="w-5 h-5"></i>
+    </button>
+
+    <div id="terminal-widget" class="fixed bottom-20 right-4 sm:right-6 z-40 w-[calc(100vw-2rem)] sm:w-96 rounded-2xl bg-[#0b0d12]/95 backdrop-blur-xl border border-obsidian-700 shadow-2xl overflow-hidden font-mono">
+        <div class="flex items-center justify-between px-4 py-2.5 bg-obsidian-900 border-b border-obsidian-800">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                <span class="text-xs text-slate-400 ml-1.5">saumil@portfolio:~$</span>
+            </div>
+            <button id="terminal-close" type="button" aria-label="Close Terminal" class="text-slate-500 hover:text-slate-200 transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <div id="terminal-output" class="h-64 overflow-y-auto p-4 text-xs space-y-2 text-slate-300 leading-relaxed">
+            <div class="text-amberpop">Welcome to SaumilOS v1.0 (IT 4th Sem Edition)</div>
+            <div class="text-slate-400">Type <span class="text-amberpop">help</span> to see available commands.</div>
+        </div>
+        <form id="terminal-form" class="flex items-center gap-2 px-4 py-3 border-t border-obsidian-800 bg-obsidian-950/60">
+            <span class="text-amberpop text-xs">&gt;</span>
+            <input id="terminal-input" type="text" placeholder="Enter command..." autocomplete="off"
+                class="w-full bg-transparent text-xs text-slate-100 placeholder-slate-600 focus:outline-none">
+        </form>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        /* Navbar Scroll, Progress Bar & Scroll-Spy */
+        const navbar = document.getElementById('navbar');
+        const scrollProgress = document.getElementById('scroll-progress');
+        const navLinks = document.querySelectorAll('.nav-link[data-section]');
+        const sections = document.querySelectorAll('main section[id]');
+
+        function handleScroll() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+            scrollProgress.style.width = `${pct}%`;
+
+            if (scrollTop > 24) {
+                navbar.classList.add('backdrop-blur-md', 'border-obsidian-800');
+                navbar.style.backgroundColor = 'var(--nav-scrolled)';
+            } else {
+                navbar.classList.remove('backdrop-blur-md', 'border-obsidian-800');
+                navbar.style.backgroundColor = 'transparent';
+            }
+
+            let currentId = '';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 130;
+                if (scrollTop >= top) currentId = sec.id;
+            });
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.dataset.section === currentId);
+            });
+        }
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
+
+        /* Mobile Menu */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn?.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            document.getElementById('menu-icon-open').classList.toggle('hidden');
+            document.getElementById('menu-icon-close').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                document.getElementById('menu-icon-open').classList.remove('hidden');
+                document.getElementById('menu-icon-close').classList.add('hidden');
+            });
+        });
+
+        /* Typing Subtitle */
+        const phrases = [
+            "4th Sem Diploma in IT Student",
+            "Web & UI Builder",
+            "Debugging by night, attending 8 AM lectures by morning...",
+            "Exploring SQL, C++ & Git"
+        ];
+        const typedEl = document.getElementById('typed-text');
+        let phraseIdx = 0, charIdx = 0, deleting = false;
+        function tickTyping() {
+            const current = phrases[phraseIdx];
+            if (!deleting) {
+                typedEl.textContent = current.slice(0, ++charIdx);
+                if (charIdx === current.length) {
+                    deleting = true;
+                    setTimeout(tickTyping, 1700);
+                    return;
+                }
+                setTimeout(tickTyping, 55);
+            } else {
+                typedEl.textContent = current.slice(0, --charIdx);
+                if (charIdx === 0) {
+                    deleting = false;
+                    phraseIdx = (phraseIdx + 1) % phrases.length;
+                    setTimeout(tickTyping, 350);
+                    return;
+                }
+                setTimeout(tickTyping, 30);
+            }
+        }
+        tickTyping();
+
+        /* Skills Data & Filtering */
+        const skillsData = [
+            {
+                id: 'languages',
+                title: 'Programming Languages',
+                subtitle: 'Core coursework & problem-solving logic',
+                icon: 'code-2',
+                items: [
+                    { name: 'C', pct: 82 },
+                    { name: 'C++', pct: 78 },
+                    { name: 'Python', pct: 75 },
+                    { name: 'Java', pct: 70 },
+                    { name: 'JavaScript', pct: 85 }
+                ],
+                tags: ['Pointers', 'OOP', 'Recursion', 'ES6+', 'Scripting']
+            },
+            {
+                id: 'frontend',
+                title: 'Web / Frontend',
+                subtitle: 'Responsive interfaces & browser interactivity',
+                icon: 'layout',
+                items: [
+                    { name: 'HTML5', pct: 92 },
+                    { name: 'CSS3 & Flexbox/Grid', pct: 88 },
+                    { name: 'Responsive Design', pct: 86 },
+                    { name: 'Bootstrap / Tailwind Basics', pct: 74 }
+                ],
+                tags: ['Semantic HTML', 'Mobile-First', 'DOM', 'Accessibility']
+            },
+            {
+                id: 'backend',
+                title: 'Backend & Databases',
+                subtitle: 'Data modeling, queries & server fundamentals',
+                icon: 'database',
+                items: [
+                    { name: 'SQL / MySQL', pct: 80 },
+                    { name: 'PHP Basics', pct: 72 },
+                    { name: 'Node.js Basics', pct: 65 },
+                    { name: 'REST APIs', pct: 68 }
+                ],
+                tags: ['3NF Normalization', 'JOINs', 'CRUD', 'JSON']
+            },
+            {
+                id: 'tools',
+                title: 'Tools & CS Fundamentals',
+                subtitle: 'Workflow, version control & core theory',
+                icon: 'terminal',
+                items: [
+                    { name: 'Git & GitHub', pct: 84 },
+                    { name: 'VS Code', pct: 90 },
+                    { name: 'Data Structures', pct: 76 },
+                    { name: 'DBMS & OS Concepts', pct: 78 }
+                ],
+                tags: ['DevTools', 'Branching', 'Big-O Basics', 'Debugging']
+            }
+        ];
+
+        const skillsGrid = document.getElementById('skills-grid');
+        const skillFilterBtns = document.querySelectorAll('.skill-filter-btn');
+
+        function renderSkills(filter = 'all') {
+            const filtered = filter === 'all' ? skillsData : skillsData.filter(g => g.id === filter);
+            skillsGrid.innerHTML = filtered.map(group => `
+                <div class="spotlight-card tilt-card p-6 sm:p-7 rounded-2xl bg-obsidian-900 border border-obsidian-800 hover:border-amberpop/40 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-6">
+                            <div>
+                                <h3 class="text-lg font-semibold text-slate-100 mb-1">${group.title}</h3>
+                                <p class="text-xs text-slate-500 font-mono">${group.subtitle}</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-amberpop-muted border border-amberpop-border flex items-center justify-center text-amberpop shrink-0">
+                                <i data-lucide="${group.icon}" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            ${group.items.map(item => `
+                                <div>
+                                    <div class="flex justify-between text-xs mb-1.5">
+                                        <span class="font-medium text-slate-200">${item.name}</span>
+                                        <span class="font-mono text-amberpop">${item.pct}%</span>
+                                    </div>
+                                    <div class="w-full h-2 bg-obsidian-800 rounded-full overflow-hidden">
+                                        <div class="skill-bar-fill h-full bg-gradient-to-r from-amber-500 to-amber-300 rounded-full" data-width="${item.pct}%"></div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-6 pt-4 border-t border-obsidian-800/80">
+                        ${group.tags.map(tag => `<span class="px-2.5 py-1 rounded-md bg-obsidian-950 border border-obsidian-800 text-[11px] font-mono text-slate-300">${tag}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+            initSpotlightAndTilt();
+            requestAnimationFrame(() => {
+                skillsGrid.querySelectorAll('.skill-bar-fill').forEach(bar => {
+                    bar.style.width = bar.dataset.width;
+                });
+            });
+        }
+
+        skillFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                skillFilterBtns.forEach(b => {
+                    b.classList.remove('bg-amberpop', 'text-obsidian-950');
+                    b.classList.add('bg-obsidian-900', 'border', 'border-obsidian-800', 'text-slate-400');
+                });
+                btn.classList.add('bg-amberpop', 'text-obsidian-950');
+                btn.classList.remove('bg-obsidian-900', 'border', 'border-obsidian-800', 'text-slate-400');
+                renderSkills(btn.dataset.skillFilter);
+            });
+        });
+        renderSkills('all');
+
+        /* Projects Data, Filtering & Modal */
+        const projectsData = [
+            {
+                id: 1,
+                title: "Student Attendance Tracker",
+                category: "academic",
+                categoryLabel: "Academic / Mini-Project",
+                shortDesc: "A lightweight web tool for students to log daily lectures, track subject-wise percentages, and see how many classes are needed to stay above 75%.",
+                fullDesc: "Built as a practical utility for Diploma IT students, this tracker stores subject attendance directly in browser localStorage and calculates live attendance ratios.",
+                highlights: [
+                    "Real-time subject-wise attendance percentage calculation",
+                    "Predicts lectures needed to reach or stay above 75%",
+                    "Persistent client-side storage using LocalStorage"
+                ],
+                tags: ["HTML5", "Tailwind CSS", "JavaScript", "LocalStorage"],
+                demoUrl: "#",
+                codeUrl: "https://github.com/saumilmehta20-droid"
+            },
+            {
+                id: 2,
+                title: "Personal Expense Manager",
+                category: "web",
+                categoryLabel: "Web Dev",
+                shortDesc: "Clean dashboard to record daily pocket money, categorize spending, and view monthly summaries.",
+                fullDesc: "Designed to help students track monthly budgets with instant add/delete transactions, category filtering, and clean state management.",
+                highlights: [
+                    "Instant add/delete transactions with category tagging",
+                    "Responsive dark UI with clear visual spending summary",
+                    "Form validation in vanilla JS"
+                ],
+                tags: ["HTML5", "CSS3", "JavaScript"],
+                demoUrl: "#",
+                codeUrl: "https://github.com/saumilmehta20-droid"
+            },
+            {
+                id: 3,
+                title: "Responsive College Portal UI",
+                category: "web",
+                categoryLabel: "Web Dev",
+                shortDesc: "A modern redesign concept for a student portal featuring notices, exam timetables, and syllabus downloads.",
+                fullDesc: "A frontend UI concept focused on readability and mobile usability for college announcements and academic resources.",
+                highlights: [
+                    "Mobile-first responsive layout",
+                    "Clean notice board and quick-access syllabus cards",
+                    "Semantic HTML5 and utility CSS"
+                ],
+                tags: ["HTML5", "Tailwind CSS", "Responsive Design"],
+                demoUrl: "#",
+                codeUrl: "https://github.com/saumilmehta20-droid"
+            },
+            {
+                id: 4,
+                title: "Library Book Record System",
+                category: "academic",
+                categoryLabel: "Academic / Mini-Project",
+                shortDesc: "Console-based mini-project developed during coursework to manage book entries and search queries using file handling.",
+                fullDesc: "Demonstrates OOP concepts, menu-driven navigation, and persistent record storage using C++.",
+                highlights: [
+                    "Add, search, update, and delete book records",
+                    "Tracks issue status",
+                    "Demonstrates OOP concepts and file I/O"
+                ],
+                tags: ["C++", "OOP", "File Handling"],
+                demoUrl: "#",
+                codeUrl: "https://github.com/saumilmehta20-droid"
+            },
+            {
+                id: 5,
+                title: "SQL Student Result Schema",
+                category: "academic",
+                categoryLabel: "Academic / Mini-Project",
+                shortDesc: "Normalized relational database design for managing student profiles, semester subjects, marks, and GPA queries.",
+                fullDesc: "Developed during the DBMS module to practice ER modeling, 3NF normalization, and SQL JOIN queries.",
+                highlights: [
+                    "Normalized tables for Students, Subjects, and Marks",
+                    "Pre-written SQL queries for pass ratios",
+                    "Foreign key relational integrity"
+                ],
+                tags: ["MySQL", "DBMS", "SQL Queries"],
+                demoUrl: "#",
+                codeUrl: "https://github.com/saumilmehta20-droid"
+            },
+            {
+                id: 6,
+                title: "PeerBridge",
+                category: "web",
+                categoryLabel: "Web Dev",
+                shortDesc: "Student peer-help web app with School/College class modals, Notes & Cheat-Sheets, Study Rooms with in-chat Faculty Verify Mode, and Gmail invites.",
+                fullDesc: "A single-file student peer-help platform featuring a pastel graph-paper UI, School vs. College class creation/requests, searchable & filterable Notes & Cheat-Sheets, Study Rooms with in-chat Faculty Verify Mode, Peer Mentors, and a top-right Sign In / Sign Up modal.",
+                highlights: [
+                    "School and College class creation & join-request modals with localStorage persistence",
+                    "Notes & Cheat-Sheets with search, subject filters, upvotes, bookmarks, and preview",
+                    "Study Rooms chat with reactions, typing indicator, and in-chat Faculty Verify Mode"
+                ],
+                tags: ["HTML5", "CSS3", "JavaScript", "LocalStorage"],
+                demoUrl: "peerbridge/index.html",
+                codeUrl: "https://github.com/saumilmehta20-droid/portfolio/tree/main/peerbridge"
+            }
+        ];
+
+        const projectsGrid = document.getElementById('projects-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderProjects(filter = 'all') {
+            const filtered = filter === 'all' ? projectsData : projectsData.filter(p => p.category === filter);
+            projectsGrid.innerHTML = filtered.map(project => `
+                <article class="project-card spotlight-card tilt-card group cursor-pointer p-6 rounded-2xl bg-obsidian-900 border border-obsidian-800 hover:border-amberpop/45 transition-all duration-300 flex flex-col justify-between" data-id="${project.id}">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="font-mono text-[11px] uppercase tracking-wider text-amberpop">${project.categoryLabel}</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-500 group-hover:text-amberpop group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-slate-100 group-hover:text-white mb-2.5">${project.title}</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed mb-5">${project.shortDesc}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-obsidian-800/80">
+                        ${project.tags.map(tag => `<span class="px-2.5 py-1 rounded-md bg-obsidian-950 border border-obsidian-800 text-[11px] font-mono text-slate-300">${tag}</span>`).join('')}
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.addEventListener('click', () => openModal(projectsData.find(p => p.id === Number(card.dataset.id))));
+            });
+            initSpotlightAndTilt();
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-amberpop', 'text-obsidian-950');
+                    b.classList.add('bg-obsidian-900', 'border', 'border-obsidian-800', 'text-slate-400');
+                });
+                btn.classList.add('bg-amberpop', 'text-obsidian-950');
+                btn.classList.remove('bg-obsidian-900', 'border', 'border-obsidian-800', 'text-slate-400');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+        renderProjects('all');
+
+        /* Modal */
+        const modal = document.getElementById('project-modal');
+        function openModal(project) {
+            if (!project) return;
+            document.getElementById('modal-category').textContent = project.categoryLabel;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-description').textContent = project.fullDesc;
+            document.getElementById('modal-highlights').innerHTML = project.highlights.map(item => `
+                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-amberpop mt-2 shrink-0"></span><span>${item}</span></li>
+            `).join('');
+            document.getElementById('modal-tags').innerHTML = project.tags.map(tag => `<span class="px-3 py-1 rounded-md bg-obsidian-950 border border-obsidian-700 text-xs font-mono text-slate-200">${tag}</span>`).join('');
+            document.getElementById('modal-demo').href = project.demoUrl;
+            document.getElementById('modal-code').href = project.codeUrl;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+        /* Toast */
+        const toast = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(title = "Message sent!", desc = "Thanks for reaching out. I'll get back to you soon.") {
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-desc').textContent = desc;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 3400);
+        }
+
+        /* Contact Form Validation */
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const message = document.getElementById('message');
+            let valid = true;
+
+            document.getElementById('name-error').classList.toggle('hidden', !!name.value.trim());
+            if (!name.value.trim()) valid = false;
+
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+            document.getElementById('email-error').classList.toggle('hidden', emailOk);
+            if (!emailOk) valid = false;
+
+            const msgOk = message.value.trim().length >= 10;
+            document.getElementById('message-error').classList.toggle('hidden', msgOk);
+            if (!msgOk) valid = false;
+
+            if (valid) {
+                contactForm.reset();
+                showToast();
+            }
+        });
+
+        /* Single Day/Night Toggle with Top-Right (100% 0%) Radial Circular Wipe */
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const wipeOverlay = document.getElementById('theme-wipe-overlay');
+        let isThemeAnimating = false;
+
+        function applyTheme(theme) {
+            document.documentElement.classList.toggle('light-mode', theme === 'light');
+        }
+
+        function toggleTheme() {
+            if (isThemeAnimating) return;
+            const next = document.documentElement.classList.contains('light-mode') ? 'dark' : 'light';
+
+            themeToggleBtn.classList.remove('ripple');
+            void themeToggleBtn.offsetWidth;
+            themeToggleBtn.classList.add('ripple');
+
+            const x = window.innerWidth;
+            const y = 0;
+            const endRadius = Math.hypot(window.innerWidth, window.innerHeight);
+
+            if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                isThemeAnimating = true;
+                const transition = document.startViewTransition(() => {
+                    localStorage.setItem('saumil-theme', next);
+                    applyTheme(next);
+                });
+
+                transition.ready.then(() => {
+                    const clipPath = [
+                        `circle(0px at ${x}px ${y}px)`,
+                        `circle(${endRadius}px at ${x}px ${y}px)`
+                    ];
+                    const anim = document.documentElement.animate(
+                        { clipPath: next === 'dark' ? [...clipPath].reverse() : clipPath },
+                        {
+                            duration: 650,
+                            easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                            pseudoElement: next === 'dark' ? '::view-transition-old(root)' : '::view-transition-new(root)'
+                        }
+                    );
+                    anim.onfinish = () => { isThemeAnimating = false; };
+                }).catch(() => { isThemeAnimating = false; });
+
+                transition.finished.finally(() => { isThemeAnimating = false; });
+            } else {
+                isThemeAnimating = true;
+                wipeOverlay.style.backgroundColor = next === 'light' ? '#f8fafc' : '#0f1115';
+                wipeOverlay.classList.add('active');
+                document.documentElement.classList.add('theme-transitioning');
+                setTimeout(() => {
+                    localStorage.setItem('saumil-theme', next);
+                    applyTheme(next);
+                    wipeOverlay.classList.remove('active');
+                }, 260);
+                setTimeout(() => {
+                    document.documentElement.classList.remove('theme-transitioning');
+                    isThemeAnimating = false;
+                }, 680);
+            }
+
+            showToast(next === 'light' ? 'Day Mode' : 'Night Mode', `Switched to ${next} theme.`);
+        }
+
+        applyTheme(localStorage.getItem('saumil-theme') || 'dark');
+        themeToggleBtn.addEventListener('click', toggleTheme);
+
+        /* One-Click Copy Email */
+        function copyEmail(labelEl) {
+            const email = 'saumil.mehta@example.com';
+            const ta = document.createElement('textarea');
+            ta.value = email;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (labelEl) {
+                const prev = labelEl.textContent;
+                labelEl.textContent = 'Copied!';
+                setTimeout(() => { labelEl.textContent = prev; }, 1800);
+            }
+            showToast('Email copied!', `${email} copied to clipboard.`);
+        }
+        document.getElementById('copy-email-hero')?.addEventListener('click', () => copyEmail(document.getElementById('copy-email-hero-text')));
+        document.getElementById('copy-email-btn')?.addEventListener('click', function () { copyEmail(this); });
+
+        /* Live IST Clock */
+        const liveClock = document.getElementById('live-clock');
+        function updateClock() {
+            if (!liveClock) return;
+            liveClock.textContent = new Intl.DateTimeFormat('en-IN', {
+                timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+            }).format(new Date());
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        /* Spotlight & 3D Tilt */
+        function initSpotlightAndTilt() {
+            document.querySelectorAll('.spotlight-card').forEach(card => {
+                if (card.dataset.tiltBound) return;
+                card.dataset.tiltBound = 'true';
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                    if (card.classList.contains('tilt-card') && window.matchMedia('(pointer: fine)').matches) {
+                        const rotateX = ((y / rect.height) - 0.5) * -6;
+                        const rotateY = ((x / rect.width) - 0.5) * 6;
+                        card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+                    }
+                });
+                card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+            });
+        }
+        initSpotlightAndTilt();
+
+        /* Custom Cursor & Magnetic Buttons */
+        if (window.matchMedia('(pointer: fine)').matches) {
+            const dot = document.getElementById('cursor-dot');
+            const ring = document.getElementById('cursor-ring');
+            document.body.classList.add('custom-cursor-active');
+            let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX; mouseY = e.clientY;
+                dot.style.opacity = '1'; ring.style.opacity = '1';
+                dot.style.left = `${mouseX}px`; dot.style.top = `${mouseY}px`;
+            });
+            (function animateRing() {
+                ringX += (mouseX - ringX) * 0.16;
+                ringY += (mouseY - ringY) * 0.16;
+                ring.style.left = `${ringX}px`;
+                ring.style.top = `${ringY}px`;
+                requestAnimationFrame(animateRing);
+            })();
+            document.addEventListener('mouseover', (e) => {
+                if (e.target.closest('a, button, input, textarea, .project-card')) ring.classList.add('hovering');
+            });
+            document.addEventListener('mouseout', (e) => {
+                if (e.target.closest('a, button, input, textarea, .project-card')) ring.classList.remove('hovering');
+            });
+            document.querySelectorAll('.magnetic').forEach(el => {
+                el.addEventListener('mousemove', (e) => {
+                    const r = el.getBoundingClientRect();
+                    el.style.transform = `translate(${(e.clientX - (r.left + r.width / 2)) * 0.18}px, ${(e.clientY - (r.top + r.height / 2)) * 0.18}px)`;
+                });
+                el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+            });
+        }
+
+        /* Command Palette (Ctrl+K / Cmd+K) */
+        const cmdPalette = document.getElementById('command-palette');
+        const cmdInput = document.getElementById('cmd-input');
+        const cmdList = document.getElementById('cmd-list');
+        let cmdSelectedIndex = 0;
+
+        const baseCommands = [
+            { label: 'Go to About', group: 'Navigation', icon: 'user', action: () => location.hash = '#about' },
+            { label: 'Go to Skills', group: 'Navigation', icon: 'code-2', action: () => location.hash = '#skills' },
+            { label: 'Go to Projects', group: 'Navigation', icon: 'folder-git-2', action: () => location.hash = '#projects' },
+            { label: 'Go to Education', group: 'Navigation', icon: 'graduation-cap', action: () => location.hash = '#education' },
+            { label: 'Go to Contact', group: 'Navigation', icon: 'mail', action: () => location.hash = '#contact' },
+            { label: 'Toggle Day / Night Mode', group: 'Actions', icon: 'sun-moon', action: toggleTheme },
+            { label: 'Copy Email Address', group: 'Actions', icon: 'copy', action: () => copyEmail() },
+            { label: 'Visit GitHub', group: 'Social', icon: 'external-link', action: () => window.open('https://github.com/saumilmehta20-droid', '_blank', 'noopener,noreferrer') },
+            { label: 'Visit LinkedIn', group: 'Social', icon: 'external-link', action: () => window.open('https://www.linkedin.com/in/saumil-m-12881b457', '_blank', 'noopener,noreferrer') },
+            { label: 'Open SaumilOS Terminal', group: 'Actions', icon: 'terminal', action: () => toggleTerminal(true) },
+            ...projectsData.map(p => ({ label: `Open Project: ${p.title}`, group: 'Projects', icon: 'arrow-up-right', action: () => openModal(p) }))
+        ];
+        let filteredCommands = [...baseCommands];
+
+        function renderCommands() {
+            cmdList.innerHTML = filteredCommands.length ? filteredCommands.map((cmd, idx) => `
+                <button type="button" data-idx="${idx}" class="cmd-item w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border border-transparent text-left text-sm text-slate-200 hover:bg-obsidian-800/80 transition-colors ${idx === cmdSelectedIndex ? 'selected' : ''}">
+                    <span class="flex items-center gap-3"><i data-lucide="${cmd.icon}" class="w-4 h-4 opacity-80"></i><span>${cmd.label}</span></span>
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-slate-500">${cmd.group}</span>
+                </button>
+            `).join('') : `<div class="px-4 py-6 text-center text-xs font-mono text-slate-500">No matching commands.</div>`;
+            lucide.createIcons();
+            cmdList.querySelectorAll('.cmd-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cmd = filteredCommands[Number(btn.dataset.idx)];
+                    closePalette();
+                    cmd.action();
+                });
+            });
+        }
+        function openPalette() {
+            cmdInput.value = '';
+            filteredCommands = [...baseCommands];
+            cmdSelectedIndex = 0;
+            renderCommands();
+            cmdPalette.classList.add('open');
+            setTimeout(() => cmdInput.focus(), 40);
+        }
+        function closePalette() { cmdPalette.classList.remove('open'); }
+
+        document.getElementById('cmd-trigger')?.addEventListener('click', openPalette);
+        document.getElementById('cmd-trigger-mobile')?.addEventListener('click', openPalette);
+        cmdPalette.addEventListener('click', (e) => { if (e.target === cmdPalette) closePalette(); });
+        cmdInput.addEventListener('input', () => {
+            const q = cmdInput.value.toLowerCase().trim();
+            filteredCommands = baseCommands.filter(c => c.label.toLowerCase().includes(q) || c.group.toLowerCase().includes(q));
+            cmdSelectedIndex = 0;
+            renderCommands();
+        });
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                cmdPalette.classList.contains('open') ? closePalette() : openPalette();
+            } else if (e.key === 'Escape') {
+                if (modal.classList.contains('open')) closeModal();
+                if (cmdPalette.classList.contains('open')) closePalette();
+            } else if (cmdPalette.classList.contains('open')) {
+                if (e.key === 'ArrowDown') { e.preventDefault(); cmdSelectedIndex = (cmdSelectedIndex + 1) % Math.max(filteredCommands.length, 1); renderCommands(); }
+                if (e.key === 'ArrowUp') { e.preventDefault(); cmdSelectedIndex = (cmdSelectedIndex - 1 + filteredCommands.length) % Math.max(filteredCommands.length, 1); renderCommands(); }
+                if (e.key === 'Enter' && filteredCommands[cmdSelectedIndex]) { e.preventDefault(); const cmd = filteredCommands[cmdSelectedIndex]; closePalette(); cmd.action(); }
+            }
+        });
+
+        /* SaumilOS Mini-Terminal */
+        const terminalWidget = document.getElementById('terminal-widget');
+        const terminalOutput = document.getElementById('terminal-output');
+        const terminalForm = document.getElementById('terminal-form');
+        const terminalInput = document.getElementById('terminal-input');
+
+        function toggleTerminal(forceOpen) {
+            const open = typeof forceOpen === 'boolean' ? forceOpen : !terminalWidget.classList.contains('open');
+            terminalWidget.classList.toggle('open', open);
+            if (open) setTimeout(() => terminalInput.focus(), 60);
+        }
+        document.getElementById('terminal-fab')?.addEventListener('click', () => toggleTerminal());
+        document.getElementById('terminal-close')?.addEventListener('click', () => toggleTerminal(false));
+        document.getElementById('open-terminal-bento')?.addEventListener('click', () => toggleTerminal(true));
+
+        const studentQuotes = [
+            "\"It works on my machine\" — every IT student right before a lab viva.",
+            "99 little bugs in the code, take one down, patch it around... 127 little bugs in the code.",
+            "Read the docs for 5 minutes to save yourself 5 hours of debugging.",
+            "Ctrl+C, Ctrl+V gets you started; understanding *why* it works makes you an engineer."
+        ];
+        const terminalCommands = {
+            help: 'Available commands: help, whoami, about, skills, projects, education, contact, github, linkedin, quote, date, clear',
+            whoami: 'guest@saumil-portfolio — Welcome, explorer!',
+            about: 'Saumil Mehta | 4th Sem Diploma in IT student passionate about clean web apps & core software fundamentals.',
+            skills: 'HTML5, Tailwind CSS, JavaScript (ES6+), C/C++, Python, Java basics, MySQL/DBMS, Git & GitHub.',
+            projects: '1. Student Attendance Tracker\n2. Personal Expense Manager\n3. Responsive College Portal UI\n4. Library Book Record System (C++)\n5. SQL Student Result Schema\n6. PeerBridge',
+            education: 'Diploma in Information Technology (2024–Present, 4th Sem) | SSC 10th Grade (2023–2024).',
+            contact: 'Email: saumil.mehta@example.com | GitHub: github.com/saumilmehta20-droid | LinkedIn: linkedin.com/in/saumil-m-12881b457',
+            github: () => { window.open('https://github.com/saumilmehta20-droid', '_blank', 'noopener,noreferrer'); return 'Opening GitHub...'; },
+            linkedin: () => { window.open('https://www.linkedin.com/in/saumil-m-12881b457', '_blank', 'noopener,noreferrer'); return 'Opening LinkedIn...'; },
+            quote: () => studentQuotes[Math.floor(Math.random() * studentQuotes.length)],
+            date: () => new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST'
+        };
+
+        terminalForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const raw = terminalInput.value.trim();
+            if (!raw) return;
+            const cmd = raw.toLowerCase();
+            const echo = document.createElement('div');
+            echo.innerHTML = `<span class="text-amberpop">&gt;</span> <span class="text-slate-100">${raw.replace(/</g, '&lt;')}</span>`;
+            terminalOutput.appendChild(echo);
+
+            if (cmd === 'clear') {
+                terminalOutput.innerHTML = '';
+            } else if (terminalCommands[cmd]) {
+                const res = typeof terminalCommands[cmd] === 'function' ? terminalCommands[cmd]() : terminalCommands[cmd];
+                const out = document.createElement('div');
+                out.className = 'text-slate-400 whitespace-pre-line';
+                out.textContent = res;
+                terminalOutput.appendChild(out);
+            } else {
+                const err = document.createElement('div');
+                err.className = 'text-rose-400';
+                err.textContent = `Command not found: ${cmd}. Type "help" for options.`;
+                terminalOutput.appendChild(err);
+            }
+            terminalInput.value = '';
+            terminalOutput.scrollTop = terminalOutput.scrollHeight;
+        });
+    </script>
+</body>
+</html>
