@@ -694,7 +694,7 @@
                                     </div>
                                     <div class="min-w-0">
                                         <div class="text-xs font-mono text-slate-500">Email</div>
-                                        <div class="text-sm font-medium text-slate-200 truncate">saumil.mehta@example.com</div>
+                                        <a href="mailto:saumil.mehta20@gmail.com" class="text-sm font-medium text-slate-200 hover:text-amberpop transition-colors truncate block">saumil.mehta20@gmail.com</a>
                                     </div>
                                 </div>
                                 <button type="button" id="copy-email-btn" class="px-3 py-1.5 rounded-lg bg-obsidian-800 border border-obsidian-700 text-[11px] font-mono text-slate-300 hover:border-amberpop hover:text-amberpop transition-colors shrink-0">
@@ -1269,8 +1269,13 @@
             if (!msgOk) valid = false;
 
             if (valid) {
+                const subject = encodeURIComponent(document.getElementById('subject').value.trim() || 'Portfolio Contact');
+                const body = encodeURIComponent(
+                    `Name: ${name.value.trim()}\nEmail: ${email.value.trim()}\n\n${message.value.trim()}`
+                );
+                window.location.href = `mailto:saumil.mehta20@gmail.com?subject=${subject}&body=${body}`;
                 contactForm.reset();
-                showToast();
+                showToast('Opening email client...', 'Draft addressed to saumil.mehta20@gmail.com.');
             }
         });
 
@@ -1343,7 +1348,7 @@
 
         /* One-Click Copy Email */
         function copyEmail(labelEl) {
-            const email = 'saumil.mehta@example.com';
+            const email = 'saumil.mehta20@gmail.com';
             const ta = document.createElement('textarea');
             ta.value = email;
             document.body.appendChild(ta);
@@ -1525,7 +1530,7 @@
             skills: 'HTML5, Tailwind CSS, JavaScript (ES6+), C/C++, Python, Java basics, MySQL/DBMS, Git & GitHub.',
             projects: '1. Student Attendance Tracker\n2. Personal Expense Manager\n3. Responsive College Portal UI\n4. Library Book Record System (C++)\n5. SQL Student Result Schema\n6. PeerBridge',
             education: 'Diploma in Information Technology (2024–Present, 4th Sem) | SSC 10th Grade (2023–2024).',
-            contact: 'Email: saumil.mehta@example.com | GitHub: github.com/saumilmehta20-droid | LinkedIn: linkedin.com/in/saumil-m-12881b457',
+            contact: 'Email: saumil.mehta20@gmail.com | GitHub: github.com/saumilmehta20-droid | LinkedIn: linkedin.com/in/saumil-m-12881b457',
             github: () => { window.open('https://github.com/saumilmehta20-droid', '_blank', 'noopener,noreferrer'); return 'Opening GitHub...'; },
             linkedin: () => { window.open('https://www.linkedin.com/in/saumil-m-12881b457', '_blank', 'noopener,noreferrer'); return 'Opening LinkedIn...'; },
             quote: () => studentQuotes[Math.floor(Math.random() * studentQuotes.length)],
@@ -1559,5 +1564,5 @@
             terminalOutput.scrollTop = terminalOutput.scrollHeight;
         });
     </script>
-</body> 
+</body>
 </html>
